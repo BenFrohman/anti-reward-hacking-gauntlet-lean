@@ -6,6 +6,11 @@ version: "1.0.0"
 date-released: "2026-12-27"
 license: Apache-2.0
 repository-code: "https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean"
+doi: "10.5281/zenodo.25694872"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25694871"
+    description: "Concept DOI for all versions"
 url: "https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean"
 authors:
   - family-names: "Frohman"

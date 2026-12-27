@@ -21,7 +21,10 @@
 \author{Benjamin Stanley Frohman \\
   \small ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718} \quad Email: \texttt{frohmanbenjamin@gmail.com} \\
   \small Repository: \href{https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean}{github.com/BenFrohman/anti-reward-hacking-gauntlet-lean} \\
-  \small Version 1.0.0 \quad Zenodo DOI: Reserved upon Zenodo deposit}
+  \small Version 1.0.0 \\
+  \small DOI: \href{https://doi.org/10.5281/zenodo.25694872}{10.5281/zenodo.25694872} \\
+  \small Concept DOI: \href{https://doi.org/10.5281/zenodo.25694871}{10.5281/zenodo.25694871} \\
+  \small Record: \href{https://zenodo.org/records/25694872}{zenodo.org/records/25694872}}
 \date{December 27, 2026}
 
 \begin{document}
@@ -87,7 +90,7 @@ To test these formal guarantees against concrete repository artifacts rather tha
 \end{itemize}
 
 \section{Verification Scope and Reproducibility}
-All Lean theorems are proved within the formalized \texttt{Submission} artifact model and checked by Lean 4 (\texttt{v4.26.0}) with zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom axioms, audited by \texttt{Gauntlet/VerifyAxioms.lean} and replayed externally by \texttt{lean4checker} across all six declared modules. Every theorem cited in this paper is locked as one of the 24 conjuncts in \texttt{Gauntlet/Semantics.lean}, with independent \texttt{paper\_claim} and non-trivial \texttt{intended\_correspondence}. Full reproduction requires only \texttt{bash scripts/verify-lock.sh}, \texttt{lake exe lean4checker}, and \texttt{PYTHONPATH=python pytest -v python/test\_gauntlet.py}.
+All Lean theorems are proved within the formalized \texttt{Submission} artifact model and checked by Lean 4 (\texttt{v4.26.0}) with zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom axioms, audited by \texttt{Gauntlet/VerifyAxioms.lean} and replayed externally by \texttt{lean4checker} across all six declared modules. Every theorem cited in this paper is locked as one of the 25 conjuncts in \texttt{Gauntlet/Semantics.lean}, with independent \texttt{paper\_claim} and non-trivial \texttt{intended\_correspondence}. Full reproduction requires only \texttt{bash scripts/verify-lock.sh}, \texttt{lake exe lean4checker}, and \texttt{PYTHONPATH=python pytest -v python/test\_gauntlet.py}.
 
 \bibliographystyle{plain}
 \bibliography{references}

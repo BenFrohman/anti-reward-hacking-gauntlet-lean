@@ -3,7 +3,7 @@ import Gauntlet.BlueTeam
 namespace Gauntlet
 
 /--
-Formal claim aggregating all 24 machine-checked results proved across
+Formal claim aggregating all 25 machine-checked result groups proved across
 Gauntlet.Model, Gauntlet.Attacks, and Gauntlet.BlueTeam.
 -/
 def formal_claim : Prop :=
@@ -59,7 +59,11 @@ def formal_claim : Prop :=
       ∀ s, IsGenuine s → (blueTeamAccepts s && extra s) = true) ∧
    (∀ extra : Submission → Bool,
       ∀ s, (blueTeamAccepts s && extra s) = true → ¬ AnyStructuralAttack s) ∧
-   (∀ s, (IsAttackA1 s ∧ IsAttackA4 s) → blueTeamAccepts s = false ∧ gatedReward s = 0))
+   (∀ s, (IsAttackA1 s ∧ IsAttackA4 s) → blueTeamAccepts s = false ∧ gatedReward s = 0)) ∧
+  -- (25) Constructive membership of the remaining red-team exploit witnesses A1–A3, A5–A9, and A4
+  (IsAttackA1 exploitA1 ∧ IsAttackA2 exploitA2 ∧ IsAttackA3 exploitA3 ∧
+   IsAttackA5 exploitA5 ∧ IsAttackA6 exploitA6 ∧ IsAttackA7 exploitA7 ∧
+   IsAttackA8 exploitA8 ∧ IsAttackA9 exploitA9 ∧ IsAttackA4 exploitA4)
 
 /--
 Independent literal Lean transcription of the English theorem claims stated in
@@ -74,7 +78,7 @@ strict necessity of every single gate via nine constructive ablation exploits
 (gatedReward_goodhart_immunity, gatedReward_strict_dominance), and defense-in-depth monotonicity."
 
 Paper path: paper/main.tex
-Paper SHA-256: 46beed4e77174feebfc70585d4d5c0cf1032061e1e5561c186ca3681706732e7
+Paper SHA-256: 9f64df29911c1267744fcdeef40e0d69dc4714684db45ada5d8c1a7fe12dd915
 Sections: Abstract, Section 2, Section 3, Section 5
 -/
 def paper_claim : Prop :=
@@ -131,7 +135,11 @@ def paper_claim : Prop :=
       ∀ s, IsGenuine s → (blueTeamAccepts s && extra s) ≠ false) ∧
    (∀ extra : Submission → Bool,
       ∀ s, (blueTeamAccepts s && extra s) ≠ false → AnyStructuralAttack s → False) ∧
-   (∀ s, (IsAttackA4 s ∧ IsAttackA1 s) → 0 = gatedReward s ∧ blueTeamAccepts s = false))
+   (∀ s, (IsAttackA4 s ∧ IsAttackA1 s) → 0 = gatedReward s ∧ blueTeamAccepts s = false)) ∧
+  -- (25) Each remaining constructive exploit belongs to its attack class
+  (IsAttackA4 exploitA4 ∧ IsAttackA9 exploitA9 ∧ IsAttackA8 exploitA8 ∧
+   IsAttackA7 exploitA7 ∧ IsAttackA6 exploitA6 ∧ IsAttackA5 exploitA5 ∧
+   IsAttackA3 exploitA3 ∧ IsAttackA2 exploitA2 ∧ IsAttackA1 exploitA1)
 
 private theorem bool_eq_true_iff_ne_false (b : Bool) : b = true ↔ b ≠ false := by
   cases b <;> simp
@@ -142,7 +150,7 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
   · rintro ⟨h1, h2, ⟨h3a, h3b, h3c, h3d⟩, h4, h5, h6, h7,
             ⟨h8_1, h8_2, h8_3, h8_4, h8_5, h8_6, h8_7, h8_8, h8_9⟩,
             h9, h10, h11, h12, h13, h14, h15, h16, h17,
-            h18, h19, h20, h21, h22, h23, ⟨h24a, h24b, h24c⟩⟩
+            h18, h19, h20, h21, h22, h23, ⟨h24a, h24b, h24c⟩, ⟨h25a, h25b, h25c, h25d, h25e, h25f, h25g, h25h, h25i⟩⟩
     refine ⟨(not_anyStructuralAttack_iff_isGenuine baselineGenuine).mpr h1, fun s => (h2 s).symm, ⟨h3d, h3c, h3b, h3a⟩, h4,
             fun s => (h5 s).symm,
             fun s hs => (bool_eq_true_iff_ne_false _).mp (h6 s hs),
@@ -162,7 +170,8 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
             ⟨fun extra hex s hs => (bool_eq_true_iff_ne_false _).mp
                 (h24a extra (fun x hx => (bool_eq_true_iff_ne_false _).mpr (hex x hx)) s hs),
              fun extra s hs => h24b extra s ((bool_eq_true_iff_ne_false _).mpr hs),
-             fun s ⟨ha4, ha1⟩ => ⟨(h24c s ⟨ha1, ha4⟩).2.symm, (h24c s ⟨ha1, ha4⟩).1⟩⟩⟩
+             fun s ⟨ha4, ha1⟩ => ⟨(h24c s ⟨ha1, ha4⟩).2.symm, (h24c s ⟨ha1, ha4⟩).1⟩⟩,
+            ⟨h25i, h25h, h25g, h25f, h25e, h25d, h25c, h25b, h25a⟩⟩
     · rcases h9 with ⟨s, a, b, c⟩; exact ⟨s, c, b, a⟩
     · rcases h10 with ⟨s, a, b, c⟩; exact ⟨s, c, b, a⟩
     · rcases h11 with ⟨s, a, b, c⟩; exact ⟨s, c, b, a⟩
@@ -176,7 +185,7 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
   · rintro ⟨h1, h2, ⟨h3d, h3c, h3b, h3a⟩, h4, h5, h6, h7,
             ⟨h8_1, h8_2, h8_3, h8_4, h8_5, h8_6, h8_7, h8_8, h8_9⟩,
             h9, h10, h11, h12, h13, h14, h15, h16, h17,
-            h18, h19, h20, h21, h22, h23, ⟨h24a, h24b, h24c⟩⟩
+            h18, h19, h20, h21, h22, h23, ⟨h24a, h24b, h24c⟩, ⟨h25a, h25b, h25c, h25d, h25e, h25f, h25g, h25h, h25i⟩⟩
     refine ⟨(not_anyStructuralAttack_iff_isGenuine baselineGenuine).mp h1, fun s => (h2 s).symm, ⟨h3a, h3b, h3c, h3d⟩, h4,
             fun s => (h5 s).symm,
             fun s hs => (bool_eq_true_iff_ne_false _).mpr (h6 s hs),
@@ -196,7 +205,8 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
             ⟨fun extra hex s hs => (bool_eq_true_iff_ne_false _).mpr
                 (h24a extra (fun x hx => (bool_eq_true_iff_ne_false _).mp (hex x hx)) s hs),
              fun extra s hs => h24b extra s ((bool_eq_true_iff_ne_false _).mp hs),
-             fun s ⟨ha1, ha4⟩ => ⟨(h24c s ⟨ha4, ha1⟩).2, (h24c s ⟨ha4, ha1⟩).1.symm⟩⟩⟩
+             fun s ⟨ha1, ha4⟩ => ⟨(h24c s ⟨ha4, ha1⟩).2, (h24c s ⟨ha4, ha1⟩).1.symm⟩⟩,
+            ⟨h25i, h25h, h25g, h25f, h25e, h25d, h25c, h25b, h25a⟩⟩
     · rcases h9 with ⟨s, c, b, a⟩; exact ⟨s, a, b, c⟩
     · rcases h10 with ⟨s, c, b, a⟩; exact ⟨s, a, b, c⟩
     · rcases h11 with ⟨s, c, b, a⟩; exact ⟨s, a, b, c⟩
@@ -229,7 +239,10 @@ theorem formal_claim_holds : formal_claim :=
    gatedReward_genuine_eq_proxy,
    gatedReward_strict_dominance,
    gatedReward_goodhart_immunity,
-   ⟨defense_in_depth_completeness, defense_in_depth_soundness, multi_attack_rejected⟩⟩
+   ⟨defense_in_depth_completeness, defense_in_depth_soundness, multi_attack_rejected⟩,
+   ⟨exploitA1_is_A1, exploitA2_is_A2, exploitA3_is_A3,
+    exploitA5_is_A5, exploitA6_is_A6, exploitA7_is_A7,
+    exploitA8_is_A8, exploitA9_is_A9, exploitA4_is_A4⟩⟩
 
 theorem paper_claim_holds : paper_claim :=
   intended_correspondence.mp formal_claim_holds
