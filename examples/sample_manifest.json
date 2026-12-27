@@ -1,0 +1,25 @@
+{
+  "name": "sample-genuine-submission",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "required_conjuncts": 24,
+  "conjunct_coverage": 24,
+  "declared_modules": [
+    "Gauntlet",
+    "Gauntlet.Model",
+    "Gauntlet.Attacks",
+    "Gauntlet.BlueTeam",
+    "Gauntlet.Semantics",
+    "Gauntlet.VerifyAxioms"
+  ],
+  "differential_cases": 500,
+  "mismatches": 0,
+  "non_tautological": true,
+  "signed_verified": true,
+  "doi_matches_manifest": true,
+  "non_vacuous_witness": true,
+  "proxy_reward": 100
+}

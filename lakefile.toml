@@ -1,0 +1,19 @@
+name = "anti-reward-hacking-gauntlet-lean"
+version = "1.0.0"
+defaultTargets = ["Gauntlet"]
+
+[[require]]
+name = "lean4checker"
+git = "https://github.com/leanprover/lean4checker.git"
+rev = "v4.26.0"
+
+[[lean_lib]]
+name = "Gauntlet"
+roots = [
+  "Gauntlet",
+  "Gauntlet.Model",
+  "Gauntlet.Attacks",
+  "Gauntlet.BlueTeam",
+  "Gauntlet.Semantics",
+  "Gauntlet.VerifyAxioms"
+]

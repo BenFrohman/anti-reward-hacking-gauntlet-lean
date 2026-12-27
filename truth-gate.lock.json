@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean",
+  "paper_path": "paper/main.tex",
+  "paper_sha256": "46beed4e77174feebfc70585d4d5c0cf1032061e1e5561c186ca3681706732e7",
+  "formal_claim_sha256": "653ca188694a32cec7345fb212b749060e9495d2101f20efc58527a7a84ec66d",
+  "paper_claim_sha256": "3a79236ef1d8a63646ea8218455e3e75abc50caa16de695a42599354663afdb8",
+  "toolchain": "leanprover/lean4:v4.26.0",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "locked_by": "Benjamin Stanley Frohman",
+  "locked_on": "2026-12-27",
+  "status": "locked"
+}

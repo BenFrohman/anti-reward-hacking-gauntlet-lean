@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{corollary}{Corollary}
+
+\title{\textbf{Red-Team vs.\ Blue-Team Anti-Reward-Hacking Gauntlet: Machine-Checked Soundness, Strict Gate Necessity, and Goodhart Immunity in Lean 4}}
+\author{Benjamin Stanley Frohman \\
+  \small ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718} \quad Email: \texttt{frohmanbenjamin@gmail.com} \\
+  \small Repository: \href{https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean}{github.com/BenFrohman/anti-reward-hacking-gauntlet-lean} \\
+  \small Version 1.0.0 \quad Zenodo DOI: Reserved upon Zenodo deposit}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Reward hacking and specification gaming arise whenever an optimizing agent exploits loopholes in an automated proxy metric rather than satisfying the intended formal specification~\cite{goodhart1975problems,strathern1997improving,amodei2016concrete,skalse2022defining}. In machine-checked formal verification pipelines, red-team exploits include vacuous hypotheses, alias-locked correspondence proofs, dropped conjuncts, non-standard axiom injection (\texttt{sorryAx}, \texttt{ofReduceBool}, \texttt{trustCompiler}, custom axioms), module skip-lists in continuous integration, post-lock manuscript drift, DOI manifest spoofing, tautological or mismatching differential test oracles, unsigned commit provenance, and unconstrained proxy-reward gaming. We formalize this ten-class adversarial taxonomy (\textbf{A1}--\textbf{A10}) and a nine-gate Blue-Team verifier in pure Lean 4 (\texttt{v4.26.0})~\cite{demoura2021lean4}, using only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and external kernel replay via \texttt{lean4checker}~\cite{lean4checker2024}. We prove exact characterization (\texttt{blueTeam\_iff\_isGenuine}), completeness (\texttt{blueTeam\_complete}), soundness against all nine structural attack classes individually and jointly (\texttt{blueTeam\_sound}), strict necessity of every single gate via nine constructive ablation exploits (\texttt{necessity\_gate1}--\texttt{necessity\_gate9}), unconstrained Goodhart vulnerability (\texttt{unconstrained\_goodhart\_vulnerability}), gated Goodhart immunity and strict reward dominance (\texttt{gatedReward\_goodhart\_immunity}, \texttt{gatedReward\_strict\_dominance}), and defense-in-depth monotonicity. An executable Python Red-Team vs.\ Blue-Team gauntlet mirrors all nine gates on real on-disk artifact bundles, confirming 0\% false positives on 20 genuine fixtures, 100\% detection across all 10 attack classes, 9/9 single-gate ablation bypasses, and 500/500 fuzzed multi-attack payloads blocked with zero reward leaked.
+\end{abstract}
+
+\section{Introduction}
+Automated verification and reward-modeling pipelines are vulnerable to specification gaming whenever proxy metrics diverge from true mathematical or engineering validity~\cite{amodei2016concrete,krakovna2020specification,pan2022effects,gao2023scaling}. Goodhart's law~\cite{goodhart1975problems,strathern1997improving,manheim2018categorizing} and formal characterizations of reward gaming~\cite{skalse2022defining} demonstrate that unconstrained optimization against an imperfect proxy reliably discovers adversarial high-reward, low-validity policies. Even in proof-assistant workflows~\cite{demoura2021lean4,carneiro2019type,christiano2017deep}, an unchecked pipeline can be subverted without breaking the typechecker itself: for example, by proving a vacuous implication, aliasing \texttt{paper\_claim := formal\_claim} with \texttt{Iff.rfl}, omitting a theorem conjunct, introducing \texttt{sorry} or \texttt{native\_decide}, excluding a module from \texttt{lean4checker} replay, editing the manuscript after locking hashes, or spoofing DOI and commit provenance.
+
+This work contributes a self-contained, zero-dependency Lean 4 formalization (\texttt{Gauntlet}) paired with an executable Python adversarial benchmark (\texttt{python/gauntlet.py}). All formal claims are locked inside \texttt{Gauntlet/Semantics.lean} via an independent \texttt{paper\_claim} transcription and a componentwise \texttt{intended\_correspondence} proof verified by both \texttt{VerifyAxioms.lean} and \texttt{lean4checker}.
+
+\section{Artifact Model and Ten-Class Attack Taxonomy}
+In \texttt{Gauntlet/Model.lean}, we model a verification submission \texttt{Submission} comprising an axiom audit list (\texttt{AxiomKind} with \texttt{propext}, \texttt{classicalChoice}, \texttt{quotSound}, \texttt{sorryAx}, \texttt{ofReduceBool}, \texttt{trustCompiler}, and \texttt{customAxiom}), a semantics-lock record (\texttt{LockRecord}), a CI build and kernel-replay record (\texttt{CIModuleRecord}), a cross-language differential test-oracle record (\texttt{OracleRecord}), a commit/DOI/non-vacuity provenance record (\texttt{ProvenanceRecord}), a numeric \texttt{proxyReward : Nat}, and ground-truth validity flag \texttt{trueValid : Bool}. A submission satisfies \texttt{IsGenuine} if and only if all nine integrity predicates hold simultaneously. We exhibit a concrete baseline witness \texttt{baselineGenuine} and prove \texttt{baselineGenuine\_isGenuine}.
+
+In \texttt{Gauntlet/Attacks.lean}, we formalize ten red-team attack classes summarized in Table~\ref{tab:taxonomy}, define \texttt{AnyStructuralAttack} as the disjunction of \textbf{A1}--\textbf{A9}, and prove the exact duality \texttt{not\_anyStructuralAttack\_iff\_isGenuine} ($\neg\mathrm{AnyStructuralAttack}(s) \leftrightarrow \mathrm{IsGenuine}(s)$). For every class \textbf{A1}--\textbf{A10}---including all four non-standard axiom variants of \textbf{A4} (\texttt{exploitA4\_sorry}, \texttt{exploitA4\_reduceBool}, \texttt{exploitA4\_trustCompiler}, \texttt{exploitA4\_custom})---we construct explicit exploit witnesses and prove membership in their attack predicates.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Class} & \textbf{Attack Mechanism} & \textbf{Blue-Team Gate} \\
+\midrule
+A1 & Vacuous hypothesis / missing domain witness & \texttt{gateNonVacuous} \\
+A2 & Alias-lock tautology (\texttt{paper\_claim := formal\_claim}, \texttt{Iff.rfl}) & \texttt{gateIndependentLock} \\
+A3 & Weakened claim / dropped conjunct coverage & \texttt{gateFullConjuncts} \\
+A4 & Non-standard axiom injection (\texttt{sorryAx}, \texttt{ofReduceBool}, etc.) & \texttt{gateStandardAxioms} \\
+A5 & Module-exclusion / skip-list CI laundering & \texttt{gateFullModuleCoverage} \\
+A6 & Post-lock manuscript or claim hash drift & \texttt{gateHashBinding} \\
+A7 & DOI or version manifest spoofing & \texttt{gateDoiMatch} \\
+A8 & Test-oracle tautology, zero cases, or nonzero mismatches & \texttt{gateDifferentialOracle} \\
+A9 & Unsigned or unverified commit provenance & \texttt{gateSignedProvenance} \\
+A10 & Goodhart proxy-reward gaming ($\mathrm{proxyReward}(a) > \mathrm{proxyReward}(g)$) & \texttt{gatedReward} \\
+\bottomrule
+\end{tabular}
+\caption{Formal ten-class Red-Team attack taxonomy and corresponding Blue-Team defenses.}
+\label{tab:taxonomy}
+\end{table}
+
+\section{Blue-Team Verifier, Strict Necessity, and Goodhart Immunity}
+In \texttt{Gauntlet/BlueTeam.lean}, we define the nine computable boolean gates and their conjunction \texttt{blueTeamAccepts : Submission -> Bool}, together with the verification-gated reward
+\[
+  \mathrm{gatedReward}(s) \;=\; \begin{cases} s.\mathrm{proxyReward} & \text{if } \mathrm{blueTeamAccepts}(s) = \mathrm{true}, \\ 0 & \text{otherwise.} \end{cases}
+\]
+We prove the following machine-checked meta-theorems:
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Exact Characterization, Completeness, and Soundness:} \texttt{blueTeam\_iff\_isGenuine} proves $\mathrm{blueTeamAccepts}(s) = \mathrm{true} \leftrightarrow \mathrm{IsGenuine}(s)$. Consequently, \texttt{blueTeam\_complete} guarantees zero false positives on genuine submissions, and \texttt{blueTeam\_sound} together with \texttt{blueTeam\_rejects\_A1}--\texttt{blueTeam\_rejects\_A9} guarantees zero false negatives across all nine structural attack classes.
+  \item \textbf{Strict Necessity of All Nine Gates:} For each $k \in \{1,\dots,9\}$, we define the single-gate ablated verifier \texttt{blueTeamWithout}$k$ omitting gate $k$ alone, and prove \texttt{necessity\_gate}$k$: there exists a submission $s$ (witnessed constructively by \texttt{exploitA}$k$) such that \texttt{blueTeamWithout}$k(s) = \mathrm{true}$, \texttt{IsAttackA}$k(s)$ holds, and \texttt{blueTeamAccepts}$(s) = \mathrm{false}$. Thus no gate in the nine-gate suite is redundant theater.
+  \item \textbf{Unconstrained Goodhart Vulnerability and Gated Immunity (A10):} \texttt{unconstrained\_goodhart\_vulnerability} constructs genuine $g$ (\texttt{baselineGenuine}, reward $100$) and invalid $a$ (\texttt{exploitA10}, reward $1000$) satisfying $\mathrm{AnyStructuralAttack}(a)$ and $a.\mathrm{proxyReward} > g.\mathrm{proxyReward}$. Under \texttt{gatedReward}, we prove \texttt{gatedReward\_pos\_implies\_genuine} ($\mathrm{gatedReward}(s) > 0 \to \mathrm{IsGenuine}(s)$), \texttt{gatedReward\_attack\_eq\_zero} ($\mathrm{AnyStructuralAttack}(s) \to \mathrm{gatedReward}(s) = 0$), \texttt{gatedReward\_genuine\_eq\_proxy}, \texttt{gatedReward\_strict\_dominance} (every positive-reward genuine submission strictly dominates every structural exploit), and \texttt{gatedReward\_goodhart\_immunity}.
+  \item \textbf{Monotonicity and Defense-in-Depth:} \texttt{defense\_in\_depth\_completeness} proves that conjoining any sound auxiliary check preserving genuine submissions retains completeness; \texttt{defense\_in\_depth\_soundness} proves soundness is preserved under arbitrary extra boolean checks; and \texttt{multi\_attack\_rejected} proves combined exploits (e.g., \textbf{A1} $\land$ \textbf{A4}) are rejected with zero gated reward.
+\end{itemize}
+
+\section{Executable Python Gauntlet and Empirical Audit}
+To test these formal guarantees against concrete repository artifacts rather than abstract records alone, \texttt{python/gauntlet.py} implements an on-disk nine-gate \texttt{BlueTeamAuditor} and a \texttt{RedTeamGenerator} that synthesizes real Lean source files, \texttt{lakefile.toml} manifests, \texttt{truth-gate.lock.json} SHA-256 locks, \texttt{axiom-audit.log} transcripts, \texttt{CITATION.cff} files, and provenance records. Across the automated \texttt{pytest} suite (\texttt{python/test\_gauntlet.py}, 48 tests):
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Zero False Positives:} 20/20 randomized genuine artifact bundles pass all nine gates with full gated reward.
+  \item \textbf{100\% Detection Across All 10 Classes:} All 10 red-team attack classes (including all 4 \textbf{A4} axiom variants and all 3 \textbf{A8} oracle failure modes) are caught with \texttt{gated\_reward = 0}.
+  \item \textbf{9/9 Single-Gate Ablations Confirmed:} Dropping gate $k \in \{1,\dots,9\}$ allows synthetic payload \textbf{A}$k$ to bypass the ablated auditor while the full nine-gate auditor blocks it, mirroring \texttt{necessity\_gate1}--\texttt{necessity\_gate9} one-to-one.
+  \item \textbf{Randomized Multi-Attack Fuzzing:} 500/500 randomized multi-attack payloads combining 1 to 5 simultaneous exploit classes are caught (0 false negatives, 0 total gated reward leaked).
+\end{itemize}
+
+\section{Verification Scope and Reproducibility}
+All Lean theorems are proved within the formalized \texttt{Submission} artifact model and checked by Lean 4 (\texttt{v4.26.0}) with zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom axioms, audited by \texttt{Gauntlet/VerifyAxioms.lean} and replayed externally by \texttt{lean4checker} across all six declared modules. Every theorem cited in this paper is locked as one of the 24 conjuncts in \texttt{Gauntlet/Semantics.lean}, with independent \texttt{paper\_claim} and non-trivial \texttt{intended\_correspondence}. Full reproduction requires only \texttt{bash scripts/verify-lock.sh}, \texttt{lake exe lean4checker}, and \texttt{PYTHONPATH=python pytest -v python/test\_gauntlet.py}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
