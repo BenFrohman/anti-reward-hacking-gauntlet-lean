@@ -78,7 +78,7 @@ strict necessity of every single gate via nine constructive ablation exploits
 (gatedReward_goodhart_immunity, gatedReward_strict_dominance), and defense-in-depth monotonicity."
 
 Paper path: paper/main.tex
-Paper SHA-256: 252ecb6e70aa0901ea61e366910a9b53e20a57d985fb8041b6a54453ecf66149
+Paper SHA-256: 9c67106123a695f8bc899906d0ca29c3994df7bf904be0cdf25366c4d0db973e
 Sections: Abstract, Section 2, Section 3, Section 5
 -/
 def paper_claim : Prop :=
