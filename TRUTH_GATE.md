@@ -4,7 +4,7 @@ This repository enforces a strict Truth Gate in `Gauntlet/Semantics.lean`, `trut
 
 ## Core Invariants
 1. `formal_claim : Prop` aggregates all 25 machine-checked theorem groups proved across `Gauntlet.Model`, `Gauntlet.Attacks`, and `Gauntlet.BlueTeam`.
-2. `paper_claim : Prop` is an independent literal Lean transcription of the English theorem claims in `paper/main.tex` (SHA-256: `9c67106123a695f8bc899906d0ca29c3994df7bf904be0cdf25366c4d0db973e`; never referencing or aliasing `formal_claim`), carrying the exact paper path and SHA-256 hash.
+2. `paper_claim : Prop` is an independent literal Lean transcription of the English theorem claims in `paper/main.tex` (SHA-256: `45aa5a66f2063a65cdc4b47f204a16145ba0e8dbe0a4beb2e6c2662023f22bb9`; never referencing or aliasing `formal_claim`), carrying the exact paper path and SHA-256 hash.
 3. `theorem intended_correspondence : formal_claim ↔ paper_claim` is proved componentwise with non-trivial reasoning (zero `Iff.rfl` or `rfl`).
 4. Every audited theorem uses only the three standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`, `admit`, `native_decide`, custom axioms, or `True` placeholders.
 5. External kernel replay via `lake exe lean4checker` verifies every declared module root.
