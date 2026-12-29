@@ -37,7 +37,7 @@ PYTHONPATH=python pytest -v python/test_gauntlet.py
 - `Gauntlet/Model.lean` — `AxiomKind`, `LockRecord`, `CIModuleRecord`, `OracleRecord`, `ProvenanceRecord`, `Submission`, `IsGenuine`, `baselineGenuine`.
 - `Gauntlet/Attacks.lean` — Attack predicates `IsAttackA1`..`IsAttackA10`, `AnyStructuralAttack`, duality theorem, and constructive exploit witnesses.
 - `Gauntlet/BlueTeam.lean` — 9 boolean gates, `blueTeamAccepts`, `gatedReward`, soundness/completeness, 9 single-gate necessity ablations, Goodhart immunity, and defense-in-depth theorems.
-- `Gauntlet/Semantics.lean` — 25-conjunct Truth Gate lock (`formal_claim`, independent `paper_claim`, `intended_correspondence`). Locked `paper/main.tex` SHA-256: `720c1145cb3b8b18a9f0a41a3dd03978fd7f20172dc4d4b1af97eefbdcd6e8c1`.
+- `Gauntlet/Semantics.lean` — 25-conjunct Truth Gate lock (`formal_claim`, independent `paper_claim`, `intended_correspondence`). Locked `paper/main.tex` SHA-256: `252ecb6e70aa0901ea61e366910a9b53e20a57d985fb8041b6a54453ecf66149`.
 - `Gauntlet/VerifyAxioms.lean` — `#print axioms` audit across all 54 public theorems.
 - `python/gauntlet.py` & `python/test_gauntlet.py` — On-disk 9-gate `BlueTeamAuditor`, 10-class `RedTeamGenerator`, and 500-payload fuzzer.
 - `paper/main.tex`, `paper/references.bib`, `paper/main.pdf` — 4-page technical manuscript.

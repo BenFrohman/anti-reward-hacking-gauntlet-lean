@@ -3,7 +3,6 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{hyperref}
-\usepackage{seqsplit}
 \usepackage{microtype}
 \usepackage{enumitem}
 
@@ -94,7 +93,7 @@ To test these formal guarantees against concrete repository artifacts rather tha
 All Lean theorems are proved within the formalized \texttt{Submission} artifact model and checked by Lean 4 (\texttt{v4.26.0}) with zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom axioms, audited by \texttt{Gauntlet/VerifyAxioms.lean} and replayed externally by \texttt{lean4checker} across all six declared modules. Every theorem cited in this paper is locked as one of the 25 conjuncts in \texttt{Gauntlet/Semantics.lean}, with independent \texttt{paper\_claim} and non-trivial \texttt{intended\_correspondence}. Full reproduction requires only \texttt{bash scripts/verify-lock.sh}, \texttt{lake exe lean4checker}, and \texttt{PYTHONPATH=python pytest -v python/test\_gauntlet.py}.
 
 \paragraph{Machine-checked certificate.}
-The Lean~4 development in this repository is certified by a machine-written GitHub Actions kernel certificate produced on commit \texttt{\seqsplit{049450fe271e74ec90873c44864bf83272c69e67}}: run \href{https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean/actions/runs/52425234352}{52425234352}, artifact \texttt{kernel-certificate}. The certificate records 104 theorems, 0 \texttt{sorry}, dependence only on the axiom set $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ (or on no axioms), and \texttt{leanchecker} replay of 6 of 6 modules with 0 failures. The follow-up commit that adds this paragraph and the version 1.0.1 citation metadata changes only the paper, the citation metadata, and the paper-hash pins of the Truth Gate lock; it changes no Lean theorem or proof.
+The Lean~4 development in this repository is certified by a machine-written GitHub Actions kernel certificate produced on commit \texttt{049450fe\hspace{0pt}271e74ec\hspace{0pt}90873c44\hspace{0pt}864bf832\hspace{0pt}72c69e67}: run \href{https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean/actions/runs/52425234352}{52425234352}, artifact \texttt{kernel-certificate}. The certificate records 104 theorems, 0 \texttt{sorry}, dependence only on the axiom set $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ (or on no axioms), and \texttt{leanchecker} replay of 6 of 6 modules with 0 failures. The follow-up commit that adds this paragraph and the version 1.0.1 citation metadata changes only the paper, the citation metadata, and the paper-hash pins of the Truth Gate lock; it changes no Lean theorem or proof.
 
 \bibliographystyle{plain}
 \bibliography{references}
