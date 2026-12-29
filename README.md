@@ -6,7 +6,7 @@
 [![Citation check](https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean/actions/workflows/citation-check.yml/badge.svg)](https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean/actions/workflows/citation-check.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25735347.svg)](https://doi.org/10.5281/zenodo.25735347)
-[![Kernel certificate](https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean/actions/workflows/kernel-certificate.yml/badge.svg)](https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean/actions/runs/52432208965)
+[![Kernel certificate](https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean/actions/workflows/kernel-certificate.yml/badge.svg)](https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean/actions/runs/52439417028)
 
 **Red-Team vs. Blue-Team Anti-Reward-Hacking Gauntlet: Machine-Checked Soundness, Strict Gate Necessity, and Goodhart Immunity in Lean 4**
 
@@ -37,7 +37,7 @@ PYTHONPATH=python pytest -v python/test_gauntlet.py
 - `Gauntlet/Model.lean` — `AxiomKind`, `LockRecord`, `CIModuleRecord`, `OracleRecord`, `ProvenanceRecord`, `Submission`, `IsGenuine`, `baselineGenuine`.
 - `Gauntlet/Attacks.lean` — Attack predicates `IsAttackA1`..`IsAttackA10`, `AnyStructuralAttack`, duality theorem, and constructive exploit witnesses.
 - `Gauntlet/BlueTeam.lean` — 9 boolean gates, `blueTeamAccepts`, `gatedReward`, soundness/completeness, 9 single-gate necessity ablations, Goodhart immunity, and defense-in-depth theorems.
-- `Gauntlet/Semantics.lean` — 25-conjunct Truth Gate lock (`formal_claim`, independent `paper_claim`, `intended_correspondence`). Locked `paper/main.tex` SHA-256: `9c67106123a695f8bc899906d0ca29c3994df7bf904be0cdf25366c4d0db973e`.
+- `Gauntlet/Semantics.lean` — 25-conjunct Truth Gate lock (`formal_claim`, independent `paper_claim`, `intended_correspondence`). Locked `paper/main.tex` SHA-256: `45aa5a66f2063a65cdc4b47f204a16145ba0e8dbe0a4beb2e6c2662023f22bb9`.
 - `Gauntlet/VerifyAxioms.lean` — `#print axioms` audit across all 54 public theorems.
 - `python/gauntlet.py` & `python/test_gauntlet.py` — On-disk 9-gate `BlueTeamAuditor`, 10-class `RedTeamGenerator`, and 500-payload fuzzer.
 - `paper/main.tex`, `paper/references.bib`, `paper/main.pdf` — 4-page technical manuscript.
@@ -47,7 +47,7 @@ PYTHONPATH=python pytest -v python/test_gauntlet.py
 If you use this repository or paper, please cite `CITATION.cff`.
 
 - **Zenodo DOI:** [10.5281/zenodo.25735347](https://doi.org/10.5281/zenodo.25735347) (version 1.0.1, December 28, 2026; record [https://zenodo.org/records/25735347](https://zenodo.org/records/25735347)). Concept DOI: [10.5281/zenodo.25694871](https://doi.org/10.5281/zenodo.25694871).
-- **Machine-checked kernel certificate:** [GitHub Actions run 52432208965](https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean/actions/runs/52432208965), artifact `kernel-certificate`, on commit `b3a3758b1e7d22962e45ea7dbda0df6fdd5384f9`: 104 theorems, 0 `sorry`, axioms within `propext`, `Classical.choice`, `Quot.sound`, stock `lean4checker` replay, replay-coverage gate 6 of 6 source modules replayed (PASS).
+- **Machine-checked kernel certificate:** [GitHub Actions run 52439417028](https://github.com/BenFrohman/anti-reward-hacking-gauntlet-lean/actions/runs/52439417028), artifact `kernel-certificate`, on commit `0599b4674401bd2d45331d7ffb5bdd7e3ba1dd8f`: 104 theorems, 0 `sorry`, axioms within `propext`, `Classical.choice`, `Quot.sound`, stock `lean4checker` replay, replay-coverage gate 6 of 6 source modules replayed (PASS).
 
 ```bibtex
 @software{frohman2026antirewardhacking,
